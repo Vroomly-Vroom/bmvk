@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Briefcase, Medal } from "lucide-react";
 import { achievementStats, highlights } from "@/content/achievements";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
@@ -67,9 +68,9 @@ export function Achievements() {
               16 of our students completed the AEPC Advanced Sewing Machine Operator course and found jobs.
             </p>
           </div>
-          <a href="/support-us/#employers" className="font-[family-name:var(--font-heading)] font-semibold text-teal-deep underline decoration-marigold decoration-2 underline-offset-4 hover:decoration-teal">
+          <Link href="/support-us/#employers" className="font-[family-name:var(--font-heading)] font-semibold text-teal-deep underline decoration-marigold decoration-2 underline-offset-4 hover:decoration-teal">
             Hire our alumni
-          </a>
+          </Link>
         </div>
       </Container>
     </section>
