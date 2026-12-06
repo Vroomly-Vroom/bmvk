@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal: #1f5f6b;
+  --color-teal-dark: #174a54;
+  --color-teal-deep: #123b43;
+  --color-sky: #cfe6ec;
+  --color-sky-soft: #e8f3f6;
+  --color-marigold: #f2a33a;
+  --color-marigold-soft: #fdebd0;
+  --color-marigold-light: #f8c983; /* small text on teal: 4.7:1 */
+  --color-lotus: #e9a9b4;
+  --color-lotus-soft: #f9e4e8;
+  --color-cream: #fbf8f2;
+  --color-charcoal: #2a2a2a;
+  --color-muted: #55606a;
+
+  --font-heading: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(31 95 107 / 0.06), 0 8px 24px -8px rgb(31 95 107 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(31 95 107 / 0.08), 0 18px 40px -12px rgb(31 95 107 / 0.28);
+}
+
+/* Base text size: 18px. The A+ toggle sets data-text="large" on <html>. */
+html {
+  font-size: 112.5%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-text="large"] {
+  font-size: 125%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-charcoal);
+  background: #fff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-teal-deep);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-marigold-soft);
+  color: var(--color-charcoal);
+}
+
+/* Visible focus for keyboard users. */
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-marigold);
+}
+
+/* Scroll reveal. Content is visible by default; JS adds .reveal-ready to animate. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ladder steps grow from the ground. */
+@keyframes rise {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+
+@keyframes sunspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-sunspin {
+  animation: sunspin 120s linear infinite;
+  transform-origin: center;
+}
+
+dialog::backdrop {
+  background: rgb(18 59 67 / 0.72);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* With larger text, the full desktop menu needs more room: use the menu button until 1536px. */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  html[data-text="large"] .desktop-nav {
+    display: none;
+  }
+  html[data-text="large"] .menu-btn {
+    display: inline-flex;
+  }
+}
