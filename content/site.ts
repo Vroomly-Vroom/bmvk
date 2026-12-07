@@ -26,6 +26,8 @@ export const site = {
   visitingHours: "Monday to Friday, 10:00 am to 3:00 pm", // TBC
   mapQuery: "Bala Mano Vikasa Kendra, West Park Road, Malleshwaram, Bengaluru",
   documentaryYouTubeId: "", // TBC: add the 4-minute documentary ID
+  /** Muted background loop for the homepage hero. Put files in /public, e.g. "/media/hero.mp4". Empty = illustrated placeholder. */
+  heroVideo: { src: "", poster: "" },
   social: [
     { label: "Facebook", href: "#" }, // TBC
     { label: "Instagram", href: "#" }, // TBC
